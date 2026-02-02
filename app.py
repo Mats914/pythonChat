@@ -102,10 +102,6 @@ messages_text = ScrolledText(
 )
 messages_text.pack(side="left", fill="both", expand=True)
 
-scrollbar = tk.Scrollbar(messages_container, command=messages_text.yview)
-scrollbar.pack(side="right", fill="y")
-messages_text.config(yscrollcommand=scrollbar.set)
-
 def fetch_messages():
     try:
         messages = list(messages_collection.find().sort("_id"))
